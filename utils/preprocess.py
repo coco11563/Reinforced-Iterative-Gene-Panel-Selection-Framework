@@ -12,8 +12,7 @@ def load(task_name):
     elif os.path.exists(h5_path):
         return load_h5(h5_path)
     else:
-        print("can not find dataset!")
-        raise TabError
+        raise FileNotFoundError(f"Dataset not found: {task_name}.hdf or {task_name}.h5 in {data_dir}")
 
 def load_hdf(path):
     df=pd.read_hdf(path)
