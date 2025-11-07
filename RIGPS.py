@@ -9,7 +9,7 @@ import numpy as np
 import scanpy as sc
 import pandas as pd
 
-from gap_statistic import OptimalK
+# from gap_statistic import OptimalK  # Not used in main RIGPS code
 from model.CellBRF import CellBRF, cellbrf
 from model.RandomForest import RandomForest
 from model.RFE import RFE

@@ -42,7 +42,7 @@ from sklearn.metrics import silhouette_samples, calinski_harabasz_score
 from scipy.spatial.distance import euclidean, cdist, pdist, squareform
 from sklearn.metrics.cluster import normalized_mutual_info_score, adjusted_rand_score
 from sklearn.semi_supervised import LabelPropagation, LabelSpreading
-from gap_statistic import OptimalK
+# from gap_statistic import OptimalK  # Optional dependency, not critical for basic usage
 
 def dopca(X, dim):
     pcaten = PCA(n_components=dim)

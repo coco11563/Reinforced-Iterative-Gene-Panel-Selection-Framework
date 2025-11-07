@@ -66,12 +66,13 @@ class AutoEncoder(nn.Module):
 
 
 def Feature_AE(X, N_HIDDEN=4):
-    N_feature = X.shape[1] 
-    autoencoder = AutoEncoder(N_feature, N_HIDDEN=N_HIDDEN).cuda()
+    N_feature = X.shape[1]
+    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    autoencoder = AutoEncoder(N_feature, N_HIDDEN=N_HIDDEN).to(device)
     optimizer = torch.optim.Adam(autoencoder.parameters(), lr=0.005)
     loss_func = nn.MSELoss()
 
-    X_tensor = torch.Tensor(X.values).cuda()
+    X_tensor = torch.Tensor(X.values).to(device)
     train_loader = Data.DataLoader(dataset=X_tensor, batch_size=104, shuffle=True)
     for epoch in range(10):
         for x in train_loader:
