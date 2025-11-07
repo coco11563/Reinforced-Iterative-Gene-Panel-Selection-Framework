@@ -252,20 +252,20 @@ class RIGPS:
 
         if self.show:
             print(
-                f"\noptimal gene panel \nn_select_feature:{len(df[0]['feature_selected'])} NMI {df[0]['NMI']}"
+                f"\noptimal gene panel \nn_select_feature:{len(optimal_gene_set['feature_selected'])} NMI {optimal_gene_set['NMI']}"
             )
             print(f"gene panel performance saved in result/{self.taskname}_performance.txt")
             print(f"gene panel saved in result/{self.taskname}_gene_panel.txt")
 
         os.makedirs('./result', exist_ok=True)
         with open(f"result/{self.taskname}_performance.txt", "w") as f:
-            for key in df[0]:
+            for key in optimal_gene_set:
                 if key in ["feature_selected", "step", "stage"]:
                     continue
-                f.write(f"{key}:{df[0][key]}\n")
+                f.write(f"{key}:{optimal_gene_set[key]}\n")
 
         with open(f"result/{self.taskname}_gene_panel.txt", "w") as f:
-            f.write(str(df[0]["feature_selected"]))
+            f.write(str(optimal_gene_set["feature_selected"]))
 
         return optimal_gene_set
 
